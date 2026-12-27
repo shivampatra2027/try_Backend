@@ -305,4 +305,12 @@ function render(now){
   }
   requestAnimationFrame(render)
 }
-requestAnimationFrame(render)
+$('sky').onclick=()=>location.search='?ride=sky&avatar='+one.selectedIndex
+const params=new URLSearchParams(location.search)
+if(params.get('ride')==='sky'){
+  menu.hidden=true
+  scene.clear()
+  const lead=rider(params.get('avatar')!=='1',0xff4e15)
+  const {skyfall}=await import('./sky.js')
+  skyfall({T,scene,camera,renderer,lead,mesh,ball,box,pipe,road,slope})
+}else requestAnimationFrame(render)
