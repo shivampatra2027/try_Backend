@@ -108,6 +108,7 @@ function rider(female,jersey){
   for(const [a,b] of [[rear,seat],[seat,hub],[hub,rear],[hub,bar],[bar,[0,.355,-.53]],[bar,[0,.85,.15]]])rod(.025,jersey,a,b)
   rod(.022,black,[-.24,.97,-.44],[.24,.97,-.44])
   oval(black,0,1,.18,.115,.04,.18)
+  const firstBody=g.children.length
   oval(black,0,1.09,.17,.17,.13,.16)
   oval(jersey,0,1.315,-.045,female?.164:.195,.36,.14).rotation.x=-.8
   oval(skin,0,1.625,-.365,.112,.145,.125)
@@ -115,15 +116,26 @@ function rider(female,jersey){
   oval(white,0,1.733,-.347,.15,.104,.19)
   for(const x of [-.055,0,.055])oval(black,x,1.794,-.34,.014,.042,.135)
   if(female)for(let i=0;i<7;i++)oval(0x35221d,0,1.66-i*.026,-.22+i*.037,.041,.05,.05)
+  const body=new T.Group()
+  for(const part of g.children.slice(firstBody)){
+    part.position.sub(new T.Vector3(0,1.08,.16))
+    body.add(part)
+  }
+  g.add(body)
   const legs=[]
   for(const s of [-1,1]){
     const elbow=[s*.22,1.21,-.32]
-    rod(.062,jersey,[s*(female?.115:.15),1.46,-.21],elbow)
-    rod(.041,skin,elbow,[s*.21,.97,-.44])
+    const sleeve=rod(.062,jersey),arm=rod(.041,skin)
+    const shoulder=new T.Vector3(s*(female?.115:.15),.38,-.37)
+    const grip=[s*.21,.97,-.44]
     const thigh=rod(.079,black),calf=rod(.051,skin),crank=rod(.015,black)
     const shoe=oval(white,0,0,0,.056,.048,.125)
     legs.push(angle=>{
-      const hip=[s*.095,1.08,.16],foot=[s*.095,.37+s*.166*sin(angle),.06+s*.166*cos(angle)]
+      const joint=shoulder.clone().applyEuler(body.rotation).add(body.position)
+      elbow[1]=joint.y*.6+.33
+      elbow[0]=s*.24+joint.x*.12
+      sleeve(joint.toArray(),elbow);arm(elbow,grip)
+      const hip=[s*.095+body.position.x,body.position.y,body.position.z],foot=[s*.095,.37+s*.166*sin(angle),.06+s*.166*cos(angle)]
       const dy=hip[1]-foot[1],dz=hip[2]-foot[2],len=Math.hypot(dy,dz)
       const bend=Math.sqrt(Math.max(0,.46**2-len**2/4))/len
       const knee=[hip[0],(hip[1]+foot[1])/2+dz*bend,(hip[2]+foot[2])/2-dy*bend]
@@ -134,7 +146,10 @@ function rider(female,jersey){
   return {g,pose(p){
     g.position.set(road(p.d)+p.x,0,-p.d)
     g.rotation.y=-Math.atan(slope(p.d))
-    legs.forEach(fn=>fn(p.d*.85))
+    const crank=p.crank??p.d*.85,bank=p.bank||0,load=p.load||0
+    body.position.set(.013*sin(crank)-bank*.08,1.08+.009*cos(2*crank)-.075*load,.16+.052*load)
+    body.rotation.set(-.15*load,.055*sin(crank),.035*sin(crank)-.43*bank)
+    legs.forEach(fn=>fn(crank))
     wheels.forEach(w=>w.rotation.z=-p.d/.35)
   }}
 }
