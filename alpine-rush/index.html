@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpine Rush • Col du Lac</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10202b;color:white;font:600 15px system-ui;overflow:hidden}
+canvas{position:fixed;inset:0;z-index:-2}main{position:absolute;inset:0;overflow:auto;padding:6vh 6vw;background:linear-gradient(90deg,#071722eb,transparent 85%);display:flex}
+section{width:min(380px,100%);margin:auto 0}h1{font:italic 1000 clamp(55px,10vh,105px)/.82 Arial;letter-spacing:-.07em;margin:20px 0 32px}
+em,small{color:#cbff59}small{letter-spacing:3px}label{display:block;margin:12px 0}
+button,input,select{font:inherit;color:white;background:#122736ed;border:1px solid #fff4;border-radius:10px;padding:13px;width:100%;margin-top:5px;cursor:pointer}
+button:hover{border-color:#cbff59}#go{background:#cbff59;color:#12202c;font-weight:900}p{line-height:1.55;color:#e2eaf2}
+#status{color:#cbff59;white-space:pre-line}#hud{position:fixed;top:12px;left:0;width:100%;display:flex;justify-content:space-around;pointer-events:none}
+aside{background:#0d1b29db;padding:12px;border-radius:12px;font:700 clamp(12px,2vw,18px) monospace;max-width:48%}
+meter{display:block;width:100%;accent-color:#caff62}#signal{position:fixed;top:32%;width:100%;text-align:center;font:italic 900 60px Arial;text-shadow:0 2px 20px #0009;pointer-events:none}
+#controls{position:fixed;bottom:18px;display:flex;width:100%;gap:6px;padding:10px;touch-action:none;user-select:none}#controls button{width:auto;flex:1;padding:16px 4px;background:#081b2ad6;touch-action:none}
+#controls button:nth-child(3){margin-left:auto;flex:2;background:#caff62;color:black}
+[hidden]{display:none!important}
+</style>
+<main><section>
+<small>01 / COL DU LAC • 1.2 KM</small>
+<h1>ALPINE<br><em>RUSH</em></h1>
+<div id="setup">
+<button id="sky" style="color:#ffc285">▶  Skyfall Ridge · First-person ride</button>
+<label>Race mode<select id="mode"><option value="solo">Solo · race a rival</option><option value="split">Two players · split screen</option><option value="host">Online · host a race</option><option value="join">Online · join a race</option></select></label>
+<label>Your rider<select id="one"><option>Female</option><option>Male</option></select></label>
+<label id="other" hidden>Player two<select id="two"><option>Male</option><option>Female</option></select></label>
+<input hidden id="code" placeholder="6-digit room code" maxlength="6" inputmode="numeric" aria-label="Room code">
+<p id="help"></p>
+<button id="go" disabled>Loading course…</button>
+</div>
+<p id="status" role="status"></p><button id="back" hidden>Return to lobby</button>
+</section></main>
+<div id="hud"></div><div id="signal"></div>
+<div id="controls" hidden><button>◀</button><button>▶</button><button>Pedal</button><button>Brake</button><button>Sprint</button><button>Exit</button></div>
+<script type="module" src="./game.js"></script>
+</html>
